@@ -57,6 +57,22 @@
     <div class="card shadow-lg">
         <div class="card-body">
 
+            <div class="row mb-3">
+    <div class="col-md-6">
+        <form method="GET" class="d-flex">
+            <input type="text"
+                   name="search"
+                   class="form-control me-2"
+                   placeholder="Search category..."
+                   value="{{ request.GET.search }}">
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+        </form>
+    </div>
+</div>
+
             <div class="table-responsive">
 
                 <table class="table table-bordered table-hover table-striped align-middle">

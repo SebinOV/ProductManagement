@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from .models import Category,product
+# from django.http import HttpResponse
 from .forms import Categoryform,Productform
 
 # Create your views here.
@@ -9,6 +10,9 @@ def homepage(request):
 
 def category(request):
     obj=Category.objects.all()
+    s=request.GET.get('search')
+    if s:
+        obj=Category.objects.filter(name__icontains=s)
     return render(request,'categorypage.html',{'form':obj})
 
 def createcategory(request):
@@ -40,7 +44,14 @@ def deletecategory(request,id):
 
 def productpage(request):
     obj=product.objects.all()
-    return render(request,'productpage.html',{'form':obj})
+    cat=Category.objects.all()
+    s=request.GET.get('search')
+    f=request.GET.get('category')
+    if f:
+        obj=product.objects.filter(category__id=f)
+    if s:
+        obj=product.objects.filter(name__startswith=s)
+    return render(request,'productpage.html',{'form':obj,'categories':cat})
 
 def productcreate(request):
     obj=Productform()
